@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, highly interactive Sales KPI Dashboard for monitoring revenues, transactions, and performance trends.">
+    <title>Enterprise Sales KPI Dashboard</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts - Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-chart-line brand-icon"></i>
+                <span class="brand-text">Antigravity<span class="accent-dot">.</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#analytics-section" class="nav-item" id="nav-analytics">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#transactions-section" class="nav-item" id="nav-transactions">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Transactions</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name">Naveen</p>
+                        <p class="user-role">Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Section -->
+            <header class="main-header">
+                <div class="header-title-wrapper">
+                    <h1 class="header-title">Sales KPI Dashboard</h1>
+                    <p class="header-subtitle" id="current-date-subtitle">Overview of business performance</p>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Theme Toggle -->
+                    <button class="action-btn theme-toggle-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon dark-icon"></i>
+                        <i class="fa-solid fa-sun light-icon"></i>
+                    </button>
+
+                    <!-- Currency Switcher -->
+                    <div class="custom-select-wrapper">
+                        <select id="currency-select" class="custom-select" title="Change Currency">
+                            <option value="INR" selected>₹ INR</option>
+                            <option value="USD">$ USD</option>
+                            <option value="EUR">€ EUR</option>
+                            <option value="GBP">£ GBP</option>
+                        </select>
+                    </div>
+
+                    <!-- Add Sale Button -->
+                    <button class="primary-btn" id="add-sale-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>New Sale</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filters Bar -->
+            <section class="filters-bar-container">
+                <div class="filters-bar">
+                    <div class="filter-item">
+                        <label for="filter-date"><i class="fa-solid fa-calendar-days"></i> Timeframe</label>
+                        <select id="filter-date" class="filter-select">
+                            <option value="last-7">Last 7 Days</option>
+                            <option value="last-30" selected>Last 30 Days</option>
+                            <option value="ytd">Year to Date</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="filter-region"><i class="fa-solid fa-earth-americas"></i> Region</label>
+                        <select id="filter-region" class="filter-select">
+                            <option value="all">All Regions</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="filter-category"><i class="fa-solid fa-tags"></i> Category</label>
+                        <select id="filter-category" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Apparel">Apparel</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Books">Books</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-reset-filters" id="reset-filters" title="Reset Filters">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- KPI Metric Cards Grid -->
+            <section class="kpi-grid">
+                <!-- Revenue Card -->
+                <div class="kpi-card" id="kpi-revenue-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Revenue</span>
+                        <div class="kpi-icon-wrapper revenue-icon">
+                            <i class="fa-solid fa-indian-rupee-sign" id="kpi-currency-icon"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-value" id="kpi-revenue">₹0.00</span>
+                        <span class="kpi-trend trend-positive" id="kpi-revenue-trend">
+                            <i class="fa-solid fa-arrow-trend-up"></i> <span class="trend-val">0.0%</span>
+                        </span>
+                    </div>
+                    <div class="kpi-footer">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="revenue-progress" style="width: 0%;"></div>
+                        </div>
+                        <span class="kpi-subtext" id="revenue-progress-text">Target: ₹5,00,000 (0% achieved)</span>
+                    </div>
+                </div>
+
+                <!-- Total Sales Card (Orders count) -->
+                <div class="kpi-card" id="kpi-sales-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Sales (Orders)</span>
+                        <div class="kpi-icon-wrapper sales-icon">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-value" id="kpi-sales">0</span>
+                        <span class="kpi-trend trend-positive" id="kpi-sales-trend">
+                            <i class="fa-solid fa-arrow-trend-up"></i> <span class="trend-val">0.0%</span>
+                        </span>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="kpi-subtext" id="kpi-sales-avg-daily">Avg: 0 orders / day</span>
+                    </div>
+                </div>
+
+                <!-- Average Order Value (AOV) Card -->
+                <div class="kpi-card" id="kpi-aov-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Average Order Value</span>
+                        <div class="kpi-icon-wrapper aov-icon">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-value" id="kpi-aov">₹0.00</span>
+                        <span class="kpi-trend trend-negative" id="kpi-aov-trend">
+                            <i class="fa-solid fa-arrow-trend-down"></i> <span class="trend-val">0.0%</span>
+                        </span>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="kpi-subtext">Calculated from dynamic order basket</span>
+                    </div>
+                </div>
+
+                <!-- Conversion Rate Card -->
+                <div class="kpi-card" id="kpi-conversion-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Conversion Rate</span>
+                        <div class="kpi-icon-wrapper conv-icon">
+                            <i class="fa-solid fa-percent"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value-container">
+                        <span class="kpi-value" id="kpi-conversion">0.0%</span>
+                        <span class="kpi-trend trend-positive" id="kpi-conversion-trend">
+                            <i class="fa-solid fa-arrow-trend-up"></i> <span class="trend-val">0.0%</span>
+                        </span>
+                    </div>
+                    <div class="kpi-footer">
+                        <span class="kpi-subtext" id="conversion-visitors-sub">Visitors: 0,000</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts & Analytics Section -->
+            <section class="analytics-grid" id="analytics-section">
+                <!-- Large Chart: Sales Performance Over Time -->
+                <div class="chart-card large-chart">
+                    <div class="chart-header">
+                        <div class="chart-header-title">
+                            <h3>Revenue & Sales Trend</h3>
+                            <p>Daily breakdown of revenue generation</p>
+                        </div>
+                        <div class="chart-header-actions">
+                            <span class="chart-pill" id="trend-period-pill">Last 30 Days</span>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-header-title">
+                            <h3>Category Distribution</h3>
+                            <p>Revenue split across categories</p>
+                        </div>
+                    </div>
+                    <div class="chart-body compact">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Regional Breakdown Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-header-title">
+                            <h3>Performance by Region</h3>
+                            <p>Total sales volume across geography</p>
+                        </div>
+                    </div>
+                    <div class="chart-body compact">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic Insights & AI Panel -->
+            <section class="insights-container">
+                <div class="insights-card">
+                    <div class="insights-header">
+                        <div class="insights-title">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <h3>Dynamic Performance Insights</h3>
+                        </div>
+                        <span class="insight-badge">Real-time</span>
+                    </div>
+                    <div class="insights-body" id="insights-content">
+                        <!-- Populated by JavaScript -->
+                        <p class="insight-loading">Generating smart insights based on active filters...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Grid Section -->
+            <section class="transactions-section" id="transactions-section">
+                <div class="transactions-card">
+                    <div class="table-header">
+                        <div class="table-header-title">
+                            <h3>Recent Transactions</h3>
+                            <p id="transaction-count-label">Showing 0 of 0 transactions</p>
+                        </div>
+                        <div class="table-actions">
+                            <!-- Search Bar -->
+                            <div class="search-input-wrapper">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="table-search" placeholder="Search customer, category..." class="table-search-input">
+                                <button class="search-clear-btn" id="search-clear" style="display: none;">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            <!-- Export Button -->
+                            <button class="secondary-btn" id="export-csv-btn">
+                                <i class="fa-solid fa-file-export"></i>
+                                <span>Export CSV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Table Wrapper -->
+                    <div class="table-responsive">
+                        <table class="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="date">Date <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable" data-sort="customer">Customer <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable" data-sort="region">Region <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable" data-sort="category">Category <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable text-right" data-sort="amount">Amount <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable" data-sort="status">Status <i class="fa-solid fa-sort"></i></th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-body">
+                                <!-- Populated dynamically by script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Pagination -->
+                    <div class="table-pagination">
+                        <div class="pagination-info">
+                            Showing page <span id="current-page">1</span> of <span id="total-pages">1</span>
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" id="prev-page-btn" disabled>
+                                <i class="fa-solid fa-chevron-left"></i> Previous
+                            </button>
+                            <div class="pagination-numbers-container" id="pagination-numbers">
+                                <!-- Paginated numbers -->
+                            </div>
+                            <button class="pagination-btn" id="next-page-btn" disabled>
+                                Next <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div class="modal-overlay" id="add-sale-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-plus header-modal-icon"></i> Record New Sale</h3>
+                <button class="modal-close-btn" id="modal-close-x">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="add-sale-form" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="modal-customer">Customer Name *</label>
+                        <input type="text" id="modal-customer" required placeholder="e.g. John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modal-amount">Amount (in selected currency) *</label>
+                        <div class="amount-input-wrapper">
+                            <span class="currency-prefix-label" id="modal-currency-label">₹</span>
+                            <input type="number" id="modal-amount" min="1" step="0.01" required placeholder="e.g. 5000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-date">Transaction Date *</label>
+                        <input type="date" id="modal-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-region">Region *</label>
+                        <select id="modal-region" required>
+                            <option value="" disabled selected>Select Region</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-category">Category *</label>
+                        <select id="modal-category" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Apparel">Apparel</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Books">Books</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-status">Status *</label>
+                        <select id="modal-status" required>
+                            <option value="Completed" selected>Completed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Refunded">Refunded</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="secondary-btn" id="modal-cancel-btn">Cancel</button>
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-save"></i>
+                        <span>Save Sale</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Resource -->
+    <script src="script.js"></script>
+</body>
+</html>
